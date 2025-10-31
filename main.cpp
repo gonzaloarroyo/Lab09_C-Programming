@@ -1,3 +1,58 @@
+/*
+================================================================================
+EECS 348 — Lab 9: C++ Matrix Operations
+--------------------------------------------------------------------------------
+Program Description:
+    This program demonstrates basic matrix operations using C++ and file I/O.
+    It reads two square matrices (N×N) from a user-specified file and performs
+    several operations on them, including addition, multiplication, diagonal
+    sums, row/column swaps, and element updates. The program provides a simple
+    text menu that allows the user to interactively test each function.
+
+Inputs:
+    - A text file containing:
+        • The matrix size N on the first line.
+        • Two N×N matrices following that line.
+      Example file: "sample_input.txt"
+    - The filename can be passed as a command-line argument or typed manually
+      when the program starts.
+
+Outputs:
+    - The two matrices printed with aligned columns.
+    - The sum (A + B) and product (A × B) matrices.
+    - The sum of main and secondary diagonals for both A and B.
+    - The results of any swap or cell-update operations.
+    - User menu prompts and formatted console output.
+
+Algorithm / Functional Overview:
+    - File I/O: uses ifstream to read structured numeric data.
+    - Storage: matrices are stored in 2D std::vectors for dynamic sizing.
+    - Addition & Multiplication: implemented via nested loops.
+    - Diagonal Sums: computed by iterating over main and secondary diagonals.
+    - Row/Column Swap: safely swaps given indices (0-based).
+    - Update Function: replaces a single matrix element when valid.
+    - A clean, menu-driven interface wraps all features together.
+
+Collaboration and Sources:
+    - Authored by Gonzalo Arroyo for EECS 348 Lab 9 (Fall 2025).
+    - The design was guided by course materials and lab instructions.
+    - ChatGPT was consulted for help structuring readable, rubric-aligned,
+      and well-commented C++ code, but all logic was reviewed and tested
+      by the author.
+    - Standard C++ documentation was referenced for I/O and std::vector usage.
+
+Author:
+    Gonzalo Arroyo
+
+Creation Date:
+    2025-10-30
+
+Notes on Commenting (per rubric):
+    - Major sections and logic blocks are summarized.
+    - Inline comments clarify the purpose of specific statements.
+    - All authored code by me commented as such.
+================================================================================
+*/
 #include <iostream>
 #include <vector>
 #include <fstream>
@@ -5,9 +60,6 @@
 #include <string>
 #include <limits>
 #include <stdexcept>
-
-// Keep things simple and readable for Lab 9
-// Gonzalo Arroyo — EECS Lab 9: C++ Matrix Operations
 
 using Matrix = std::vector<std::vector<long long>>;
 
@@ -109,7 +161,7 @@ static void loadFromFile(const std::string& path, Matrix& A, Matrix& B) {
 }
 
 static void showMenu() {
-    std::cout << "\nChoose an option:\n"
+    std::cout << "\nChoose an option Please and Thank you:\n"
               << " 1) Show matrices A and B\n"
               << " 2) A + B\n"
               << " 3) A x B\n"
@@ -240,7 +292,7 @@ int main(int argc, char* argv[]) {
                 break;
             }
             case 9: {
-                std::cout << "Goodbye!\n";
+                std::cout << "Laters!\n";
                 return 0;
             }
             default:
